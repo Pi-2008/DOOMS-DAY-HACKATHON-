@@ -540,6 +540,14 @@
     border:1px solid rgba(105,255,155,.38);background:linear-gradient(145deg,rgba(20,95,52,.55),rgba(2,10,6,.9));-webkit-tap-highlight-color:transparent}
   .snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}
+
+  /* mobile home only: big full-width Register under the top bar, above the title */
+  .hero-reg{display:none}
+  @media (max-width:760px){
+    body[data-page="top"] .nav>.js-register{display:none}
+    .hero-reg.hex{display:inline-flex;width:100%;max-width:520px;height:58px;--c:26px;font-size:1.05rem;letter-spacing:.22em;margin:0 0 14px}
+    .nav{grid-template-columns:auto 1fr}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
