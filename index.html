@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doomsday Hackathon</title>
+<meta name="description" content="Doomsday is a beginner-friendly hackathon for first-year students, running December 20–31, 2026. Explore six creative themes and submit your project through the Google Form.">
+<meta name="theme-color" content="#020503">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23020503'/%3E%3Cpath d='M24 5l17 10v18L24 43 7 33V15z' fill='none' stroke='%2345ff7a' stroke-width='3'/%3E%3Cpath d='M18 16h7a8 8 0 0 1 0 16h-7z' fill='none' stroke='%2345ff7a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/title.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Permanent+Marker&family=Rajdhani:wght@500;600;700&family=Black+Ops+One&family=Russo+One&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Permanent+Marker&family=Rajdhani:wght@500;600;700&family=Black+Ops+One&family=Russo+One&display=swap"></noscript>
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="top">
+
+<header class="nav" id="nav">
+  <div class="nav-l">
+  <a class="brand" href="#top" aria-label="Doomsday Hackathon, back to top">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#6dff95" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/>
+      <path d="M17 15h8.5a9 9 0 0 1 0 18H17z"/>
+      <path d="M12 24h8" stroke-linecap="round"/>
+    </svg>
+  </a>
+    <a class="hex sm nav-home" href="#top"><span class="hex-bg"></span><span class="hex-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10"/></svg>Home</span></a>
+  </div>
+  <span class="nav-line" aria-hidden="true"></span>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#themes">Themes</a>
+    <a href="#prizes">Prizes</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="hex sm run js-register" href="#register"><span class="hex-bg"></span><span class="hex-label">Register
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<section class="hero page active" id="top">
+  <div class="stage" aria-hidden="true">
+    <div class="px" id="px">
+      <div class="zoom">
+        <div class="imgbox" id="imgbox">
+          <img src="assets/hero.jpg" fetchpriority="high" decoding="async" width="1600" height="900" alt="" decoding="async" width="1600" height="900">
+          <div class="hood-glow"></div>
+          <span class="eye l"><i class="halo"></i><i class="streak"></i><i class="core"></i></span>
+          <span class="eye r"><i class="halo"></i><i class="streak"></i><i class="core"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="shade"></div>
+  </div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="hero-inner">
+    <a class="hex hero-reg run js-register" href="#register"><span class="hex-bg"></span><span class="hex-label">Register
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    <h1 class="title">
+      <span class="sr">Doomsday Hackathon</span>
+      <span class="ttl" aria-hidden="true">
+        <img class="t-main" src="assets/title.webp" fetchpriority="high" decoding="async" alt="" decoding="async">
+        <img class="t-ghost" alt="" decoding="async">
+      </span>
+    </h1>
+
+    <p class="tag"><span>The end is near…</span></p>
+
+    <div class="cd" id="countdown" role="timer" aria-label="Time remaining until the event period ends on December 31, 2026">
+      <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-lbl">Hours</span></div>
+      <span class="cd-sep" aria-hidden="true"></span>
+      <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-lbl">Minutes</span></div>
+      <span class="cd-sep" aria-hidden="true"></span>
+      <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">Seconds</span></div>
+    </div>
+
+    <div class="cta">
+      <a class="hex md run" href="#about"><span class="hex-bg"></span><span class="hex-label">Forward to main page
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      <a class="hex md" id="waLink" href="#" rel="noopener"><span class="hex-bg"></span><span class="hex-label">Join WhatsApp group
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9c.3 2.6 2.4 4.7 5 5l1.2-1.2-1.8-1-.8.7c-.8-.3-1.6-1.1-1.9-1.9l.7-.8-1-1.8z"/></svg></span></a>
+    </div>
+  </div>
+  <div class="hud" aria-hidden="true"><span class="hud-l">Event dates: 20–31 Dec 2026</span><span class="hud-r">First-year students only · Teams of 1 to 4</span></div>
+</section>
+
+
+<main>
+  <!-- ================= ABOUT ================= -->
+  <section class="section page" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <header class="sec-head reveal" data-ghost="About Doomsday">
+          <h2>Your first hackathon starts here!</h2>
+        </header>
+        <p class="lead reveal" style="--d:.08s">Doomsday is a beginner-friendly hackathon exclusively for first-year students. Build, experiment, and showcase your creativity in a comfortable environment designed for your very first hackathon experience.</p>
+        <p class="note reveal" style="--d:.14s">No experience needed. Just bring your ideas and build something!</p>
+        <dl class="facts reveal" style="--d:.2s">
+          <div class="fact"><dt>Dates</dt><dd>Dec 20–31, 2026</dd></div>
+          <div class="fact"><dt>Eligibility</dt><dd>First-year students only</dd></div>
+          <div class="fact"><dt>Team size</dt><dd>1 to 4 members</dd></div>
+          <div class="fact"><dt>Submission</dt><dd>Google Form</dd></div>
+        </dl>
+      </div>
+      <div class="submission-column">
+        <div class="submission-head reveal">
+          <p class="submission-kicker">Submission details</p>
+          <h3>Submit just 3 things.</h3>
+          <p>Send your project through the Google Form.</p>
+        </div>
+        <ol class="days submission-list">
+          <li class="reveal"><h3><small>01</small>Live website link</h3></li>
+          <li class="reveal" style="--d:.1s"><h3><small>02</small>GitHub repository link</h3></li>
+          <li class="reveal" style="--d:.2s"><h3><small>03</small>Project demo video</h3></li>
+        </ol>
+        <div class="organizers reveal" style="--d:.24s">
+          <p class="organizers-kicker">Organised by</p>
+          <h3>Students of Class C, CSE – Semester 1</h3>
+          <ul>
+            <li>Paul Isahak Jose</li>
+            <li>Vishnupriya K Vinod</li>
+            <li>Namakshara Nandith Nambalath</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ================= SIX HACKATHON THEMES ================= -->
+  <section class="section page theme-section" id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <header class="sec-head reveal" data-ghost="Themes">
+        <h2 id="themes-title">Choose your universe.</h2>
+        <p class="lead">Six worlds of ideas. Swipe through the themes and find what you want to build.</p>
+      </header>
+      <div class="theme-carousel" data-theme-carousel>
+        <div class="theme-viewport" id="themeViewport" tabindex="0" aria-label="Six hackathon themes. Swipe horizontally or use the arrow keys to explore.">
+          <div class="theme-track">
+            <article class="theme-slide" role="group" aria-roledescription="slide" aria-label="Theme 1 of 6: Loki, God of Mischief">
+              <span class="theme-rail top" aria-hidden="true"></span><span class="theme-rail bottom" aria-hidden="true"></span>
+              <span class="theme-node n1" aria-hidden="true"></span><span class="theme-node n2" aria-hidden="true"></span>
+              <span class="theme-node n3" aria-hidden="true"></span><span class="theme-node n4" aria-hidden="true"></span>
+              <i class="theme-corner tl" aria-hidden="true"></i><i class="theme-corner tr" aria-hidden="true"></i>
+              <i class="theme-corner bl" aria-hidden="true"></i><i class="theme-corner br" aria-hidden="true"></i>
+              <div class="theme-content">
+                <p class="theme-kicker">01 / THEME ONE</p>
+                <h3>LOKI – GOD OF MISCHIEF</h3>
+                <p class="theme-subtitle">Chaos, Pranks &amp; Creative Coding</p>
+                <p class="theme-description">Build something unpredictable! AI prank generators, deception-detection tools, illusion-based interfaces, or applications that trick users in unexpected ways.</p>
+              </div>
+              <div class="theme-art" aria-hidden="true"><img data-char="1" alt="" decoding="async" draggable="false"></div>
+            </article>
+            <article class="theme-slide theme-02" role="group" aria-roledescription="slide" aria-label="Theme 2 of 6: Captain America, The First Shield">
+              <span class="theme-rail top" aria-hidden="true"></span><span class="theme-rail bottom" aria-hidden="true"></span>
+              <span class="theme-node n1" aria-hidden="true"></span><span class="theme-node n2" aria-hidden="true"></span>
+              <span class="theme-node n3" aria-hidden="true"></span><span class="theme-node n4" aria-hidden="true"></span>
+              <i class="theme-corner tl" aria-hidden="true"></i><i class="theme-corner tr" aria-hidden="true"></i>
+              <i class="theme-corner bl" aria-hidden="true"></i><i class="theme-corner br" aria-hidden="true"></i>
+              <div class="theme-content">
+                <p class="theme-kicker">02 / THEME TWO</p>
+                <h3>CAPTAIN AMERICA – THE FIRST SHIELD</h3>
+                <p class="theme-subtitle">Defense, Safety &amp; Rapid Response</p>
+                <p class="theme-description">Build tools that protect people when it matters most! Emergency alert networks, personal safety trackers, disaster-response dashboards, or digital defense systems that keep communities safe.</p>
+              </div>
+              <div class="theme-art" aria-hidden="true"><img data-char="2" alt="" decoding="async" draggable="false"></div>
+            </article>
+            <article class="theme-slide theme-03" role="group" aria-roledescription="slide" aria-label="Theme 3 of 6: Spider-Man, Friendly Neighborhood Tech">
+              <span class="theme-rail top" aria-hidden="true"></span><span class="theme-rail bottom" aria-hidden="true"></span>
+              <span class="theme-node n1" aria-hidden="true"></span><span class="theme-node n2" aria-hidden="true"></span>
+              <span class="theme-node n3" aria-hidden="true"></span><span class="theme-node n4" aria-hidden="true"></span>
+              <i class="theme-corner tl" aria-hidden="true"></i><i class="theme-corner tr" aria-hidden="true"></i>
+              <i class="theme-corner bl" aria-hidden="true"></i><i class="theme-corner br" aria-hidden="true"></i>
+              <div class="theme-content">
+                <p class="theme-kicker">03 / THEME THREE</p>
+                <h3>SPIDER-MAN – FRIENDLY NEIGHBORHOOD TECH</h3>
+                <p class="theme-subtitle">IoT Gadgets, Wearables &amp; Smart Sensors</p>
+                <p class="theme-description">Build connected hardware with sharp instincts! Smart-campus sensors, gesture-controlled wearables, real-time tracking devices, or everyday IoT gadgets that sense and react to the world around them.</p>
+              </div>
+              <div class="theme-art" aria-hidden="true"><img data-char="3" loading="lazy" alt="" decoding="async" draggable="false"></div>
+            </article>
+            <article class="theme-slide theme-04" role="group" aria-roledescription="slide" aria-label="Theme 4 of 6: Iron Man, Genius Architect">
+              <span class="theme-rail top" aria-hidden="true"></span><span class="theme-rail bottom" aria-hidden="true"></span>
+              <span class="theme-node n1" aria-hidden="true"></span><span class="theme-node n2" aria-hidden="true"></span>
+              <span class="theme-node n3" aria-hidden="true"></span><span class="theme-node n4" aria-hidden="true"></span>
+              <i class="theme-corner tl" aria-hidden="true"></i><i class="theme-corner tr" aria-hidden="true"></i>
+              <i class="theme-corner bl" aria-hidden="true"></i><i class="theme-corner br" aria-hidden="true"></i>
+              <div class="theme-content">
+                <p class="theme-kicker">04 / THEME FOUR</p>
+                <h3>IRON MAN – GENIUS ARCHITECT</h3>
+                <p class="theme-subtitle">AI Tools, Co-Pilots &amp; Automation</p>
+                <p class="theme-description">Build your own J.A.R.V.I.S.! Intelligent AI assistants, workflow automations, diagnostic co-pilots, or smart decision-making tools engineered to solve complex problems at lightning speed.</p>
+              </div>
+              <div class="theme-art" aria-hidden="true"><img data-char="4" loading="lazy" alt="" decoding="async" draggable="false"></div>
+            </article>
+            <article class="theme-slide theme-05" role="group" aria-roledescription="slide" aria-label="Theme 5 of 6: Doctor Strange, Multiverse Reality">
+              <span class="theme-rail top" aria-hidden="true"></span><span class="theme-rail bottom" aria-hidden="true"></span>
+              <span class="theme-node n1" aria-hidden="true"></span><span class="theme-node n2" aria-hidden="true"></span>
+              <span class="theme-node n3" aria-hidden="true"></span><span class="theme-node n4" aria-hidden="true"></span>
+              <i class="theme-corner tl" aria-hidden="true"></i><i class="theme-corner tr" aria-hidden="true"></i>
+              <i class="theme-corner bl" aria-hidden="true"></i><i class="theme-corner br" aria-hidden="true"></i>
+              <div class="theme-content">
+                <p class="theme-kicker">05 / THEME FIVE</p>
+                <h3>DOCTOR STRANGE – MULTIVERSE REALITY</h3>
+                <p class="theme-subtitle">AR, VR &amp; Extended Reality</p>
+                <p class="theme-description">Build applications that blur the boundary between the digital and physical worlds. Explore augmented reality, virtual environments, and spatial computing.</p>
+              </div>
+              <div class="theme-art" aria-hidden="true"><img data-char="5" loading="lazy" alt="" decoding="async" draggable="false"></div>
+            </article>
+            <article class="theme-slide theme-06" role="group" aria-roledescription="slide" aria-label="Theme 6 of 6: Groot, Guardian of Play">
+              <span class="theme-rail top" aria-hidden="true"></span><span class="theme-rail bottom" aria-hidden="true"></span>
+              <span class="theme-node n1" aria-hidden="true"></span><span class="theme-node n2" aria-hidden="true"></span>
+              <span class="theme-node n3" aria-hidden="true"></span><span class="theme-node n4" aria-hidden="true"></span>
+              <i class="theme-corner tl" aria-hidden="true"></i><i class="theme-corner tr" aria-hidden="true"></i>
+              <i class="theme-corner bl" aria-hidden="true"></i><i class="theme-corner br" aria-hidden="true"></i>
+              <div class="theme-content">
+                <p class="theme-kicker">06 / THEME SIX</p>
+                <h3>GROOT – GUARDIAN OF PLAY</h3>
+                <p class="theme-subtitle">Games, Interactive Worlds &amp; Gamified Experiences</p>
+                <p class="theme-description">Build something fun that brings people together! Browser or mobile games, cooperative multiplayer adventures, interactive stories, or playful experiences that grow with every move.</p>
+              </div>
+              <div class="theme-art" aria-hidden="true"><img data-char="6" loading="lazy" alt="" decoding="async" draggable="false"></div>
+            </article>
+          </div>
+        </div>
+        <div class="theme-controls">
+          <div class="theme-count" aria-live="polite" aria-atomic="true"><strong id="themeCurrent">01</strong> <span>/ 06</span></div>
+          <div class="theme-actions">
+            <button class="theme-arrow" id="themePrev" type="button" aria-label="Previous theme" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="theme-arrow" id="themeNext" type="button" aria-label="Next theme">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIZE ================= -->
+  <section class="section page" id="prizes">
+    <div class="wrap">
+      <header class="sec-head reveal" data-ghost="First Prize">
+        <h2>Build something worth taking further.</h2>
+        <p class="lead">The first prize is an opportunity to take your work beyond the hackathon.</p>
+      </header>
+      <div class="prize-feature panel-wrap reveal">
+        <div class="panel prize-feature-panel">
+          <p class="prize-overline">FIRST PRIZE</p>
+          <h3>Internship Opportunity</h3>
+          <p class="prize-sponsor">Sponsored and provided by <strong>Srishti Robotics</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section page alt" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <header class="sec-head reveal" data-ghost="FAQ">
+          <h2>Questions, answered.</h2>
+          <p class="lead">Everything to know before kickoff.</p>
+        </header>
+      </div>
+      <div class="faq reveal" style="--d:.1s">
+        <details><summary>Who can take part?</summary><div class="ans"><p>Doomsday is exclusively for first-year students.</p></div></details>
+        <details><summary>How many people can be on a team?</summary><div class="ans"><p>Teams can have 1 to 4 members.</p></div></details>
+        <details><summary>Do I need previous hackathon experience?</summary><div class="ans"><p>No experience needed. This is a beginner-friendly hackathon created for your first hackathon experience.</p></div></details>
+        <details><summary>What do I need to submit?</summary><div class="ans"><p>Submit just three things: your live website link, your GitHub repository link, and your project demo video.</p></div></details>
+        <details><summary>How do I submit my project?</summary><div class="ans"><p>Submit your project through the Google Form.</p></div></details>
+        <details><summary>When is Doomsday happening?</summary><div class="ans"><p>December 20–31, 2026.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REGISTER ================= -->
+  <section class="section page register" id="register">
+    <div class="wrap register-wrap">
+      <div class="cta-frame reveal">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <h2>Register before the clock hits zero.</h2>
+        <p class="lead">First-year students only. Teams of 1 to 4. Submit through the Google Form.</p>
+        <div class="mini" role="timer" aria-label="Time left">
+          <div><b id="mH">00</b><span>Hours</span></div>
+          <div><b id="mM">00</b><span>Minutes</span></div>
+          <div><b id="mS">00</b><span>Seconds</span></div>
+        </div>
+        <a class="hex lg run js-register" href="#register"><span class="hex-bg"></span><span class="hex-label">Register your team
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><svg viewBox="0 0 48 48" fill="none" stroke="#6dff95" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><path d="M17 15h8.5a9 9 0 0 1 0 18H17z"/><path d="M12 24h8" stroke-linecap="round"/></svg><div><strong>Doomsday Hackathon</strong><span>Six themes. Your first build starts here.</span></div></div>
+    <div class="sponsors" aria-label="Sponsors">
+      <span class="sp-label">Sponsors</span>
+      <div class="sp-row">
+        <div class="sp"><img data-char="logo1" alt="Sponsor 1" decoding="async" draggable="false"></div>
+        <div class="sp"><img data-char="logo2" alt="Sponsor 2" decoding="async" draggable="false"></div>
+      </div>
+    </div>
+    <a class="hex sm run js-register" href="#register"><span class="hex-bg"></span><span class="hex-label">Register
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+  <p class="copy">© 2026 Doomsday Hackathon</p>
+</footer>
+
+
+<script src="js/hero.js" defer></script>
+
+<script src="js/pages.js" defer></script>
+
+<script src="js/loader.js" defer></script>
+<script src="js/carousel.js" defer></script>
+
+<button class="snd" id="snd" type="button" aria-label="Mute music" title="Music on/off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<audio id="bgm" loop preload="none"></audio>
+<script src="js/media.js" defer></script>
+<style>
+  .reg-note{margin:0 auto 1.4rem;max-width:64ch;font-weight:700;letter-spacing:.06em;color:#b9ff6b}
+  .js-register.is-wait.lg{opacity:.55;cursor:not-allowed}
+</style>
+<script>
+/* ===== Links — edit these three values only ===== */
+(function () {
+  var WHATSAPP_URL = "https://chat.whatsapp.com/KKHxCep0mXK5Hgctw7HzNZ?s=cl&p=a&iam=2";
+  var FORM_URL     = "https://forms.gle/Py1GeV9UbLYxRizP9";
+  var OPENS_AT     = "2026-12-23T00:00:00+05:30";   // registration opens 23 Dec 2026, 12:00 AM IST
+
+  function ready(fn) { if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+  ready(function () {
+    var wa = document.getElementById("waLink");
+    if (wa) {
+      var w2 = wa.cloneNode(true);                       /* drops the "no link yet" click blocker */
+      w2.href = WHATSAPP_URL; w2.target = "_blank"; w2.rel = "noopener noreferrer";
+      wa.parentNode.replaceChild(w2, wa);
+    }
+    var regs = Array.prototype.slice.call(document.querySelectorAll(".js-register"));
+    var big = regs.filter(function (a) { return a.classList.contains("lg"); })[0];
+    var label = big && big.querySelector(".hex-label");
+    var labelHTML = label ? label.innerHTML : "";
+    var note = document.createElement("p"); note.className = "reg-note"; note.setAttribute("role", "status");
+    note.textContent = "Registration opens on 23rd December. Please wait till then.";
+    var lead = document.querySelector("#register .lead");
+    if (lead && lead.parentNode) lead.parentNode.insertBefore(note, lead.nextSibling);
+
+    function block(e) { e.preventDefault(); }
+    function apply() {
+      var open = Date.now() >= Date.parse(OPENS_AT);
+      note.hidden = open;
+      regs.forEach(function (a) {
+        if (open) {
+          a.setAttribute("href", FORM_URL); a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer");
+          a.removeAttribute("aria-disabled"); a.classList.remove("is-wait"); a.removeEventListener("click", block);
+        } else {
+          a.setAttribute("href", "#register"); a.removeAttribute("target");
+          if (a === big) { a.setAttribute("aria-disabled", "true"); a.classList.add("is-wait"); a.addEventListener("click", block); }
+        }
+      });
+      if (label) label.innerHTML = open ? labelHTML : "Opens 23 December";
+    }
+    apply(); setInterval(apply, 30000);
+  });
+})();
+</script>
+</body>
+</html>
